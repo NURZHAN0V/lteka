@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-tab.png" type="image/png" sizes="512x512">
+<title>Отзывы: Письмо на последнюю электричку</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;600&family=Lora:wght@400;600&display=swap">
+<style>
+:root{--bg:#18131A;--surface:#231B27;--border:#3A2E40;--accent:#FF5C8A;--soft:#F7A8C4;--text:#F4EAF0;--muted:#B7A7B2;--on-accent:#18131A;--radius:8px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+::selection{background:var(--accent);color:var(--on-accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+header .wrap{display:flex;align-items:center;gap:20px;padding-top:24px;padding-bottom:24px}
+.logo{display:flex;align-items:center;gap:0;font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(36px,4vw,48px);line-height:1;color:var(--text);flex:1;text-decoration:none}
+header .logo{font-size:clamp(30px,3.2vw,40px)}
+.logo img{height:48px;width:auto;display:block;margin-right:-22px}
+.age{border:1px solid var(--border);border-radius:var(--radius);padding:6px 10px;color:var(--muted);font-size:14px}
+.ava{width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--soft);display:flex;align-items:center;justify-content:center;font-family:Lora,serif;text-decoration:none}
+.btn{display:inline-block;text-decoration:none;background:var(--accent);color:var(--on-accent);font-weight:600;padding:14px 26px;border-radius:var(--radius);border:0;font-size:16px;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.muted{color:var(--muted);line-height:1.6;margin:0}
+.star-on{color:var(--accent)}.star-off{color:var(--border)}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 18px;color:var(--muted);font-size:16px}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--text)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.1;margin:0 0 8px;color:var(--text)}
+.linkish{display:inline-flex;align-items:center;gap:8px;background:transparent;border:0;padding:16px 0 20px;color:var(--text);font:600 16px Inter,sans-serif;cursor:pointer}
+.linkish:hover{color:var(--soft)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:40px;align-items:start;padding-bottom:64px}
+.side a.cover{display:block;text-decoration:none;color:var(--text)}
+.side img{display:block;width:100%;height:320px;object-fit:cover;border-radius:var(--radius);border:1px solid var(--border)}
+.side strong{display:block;margin-top:12px;font-family:Lora,Georgia,serif;font-size:18px;line-height:1.3}
+.side .rate{margin-top:8px;color:var(--text);font-weight:600}
+.rev{display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-top:1px solid var(--border)}
+.pic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--soft);display:flex;align-items:center;justify-content:center;font-family:Lora,serif}
+.rev-body{flex:1;min-width:0}
+.who{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:6px}
+.who time{color:var(--muted);font-size:14px}
+.rev p{margin:0;line-height:1.6}
+.gone{color:var(--muted);font-style:italic}
+.stars{font-size:14px;letter-spacing:1px}
+.votes{display:flex;align-items:center;gap:2px;flex:none}
+.vote{display:inline-flex;align-items:center;gap:4px;background:transparent;border:0;color:var(--muted);font:600 14px Inter,sans-serif;padding:4px 6px;border-radius:var(--radius);cursor:pointer}
+.vote:hover{color:var(--text)}
+.vote[aria-pressed="true"]{color:var(--accent)}
+.vote[aria-pressed="true"] path{fill:currentColor}
+.vote .down{transform:scaleY(-1)}
+.icon{width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);cursor:pointer}
+.icon:hover{border-color:var(--soft);color:var(--soft)}
+dialog{border:0;padding:0;background:transparent;color:var(--text);max-width:720px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(24,19,26,.72)}
+.dlg-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin:0}
+form h3{margin:0 0 16px;font-size:20px}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend{margin-bottom:6px;font-weight:600}
+.pick{display:flex}
+.pick input{position:absolute;opacity:0}
+.pick label{font-size:34px;line-height:1;padding:4px 6px;cursor:pointer;color:var(--border)}
+.pick label.on{color:var(--accent)}
+textarea{width:100%;min-height:120px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);padding:14px;font:16px/1.5 Inter,sans-serif;resize:vertical}
+.hint{font-size:14px;color:var(--muted);margin:8px 0 16px}
+.hint.warn{color:var(--soft)}
+footer{border-top:1px solid var(--border);color:var(--muted);font-size:clamp(15px,1.25vw,18px);padding:48px 0 20px}
+footer h2{font-family:Inter,system-ui,sans-serif;font-size:.86em;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 16px;color:var(--soft)}
+.ft{display:grid;grid-template-columns:minmax(220px,1.4fr) repeat(2,minmax(160px,1fr));gap:32px 28px;align-items:start}
+.ft-brand p{max-width:260px;margin:12px 0 0}
+.socials{display:flex;gap:10px;margin-top:18px}
+.socials a{width:40px;height:40px;border:1px solid var(--border);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:var(--soft)}
+.socials a:hover{border-color:var(--soft);color:var(--accent)}
+.socials svg{display:block;width:20px;height:20px}
+.ft-col{display:flex;flex-direction:column;gap:10px}
+.ft-col a{color:var(--muted);text-decoration:none;line-height:1.4}
+.ft-col a:hover{color:var(--text)}
+.stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:0;justify-content:flex-end}
+.store{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 12px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none}
+.store:hover{border-color:var(--soft)}
+.store img{width:20px;height:20px;flex:none;display:block}
+.store small{display:block;color:var(--muted);font-size:.72em;line-height:1.1}
+.store b{display:block;color:var(--text);font-size:1em;font-weight:600;line-height:1.2}
+.ft-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;border-top:1px solid var(--border);margin-top:36px;padding-top:16px;font-size:.93em}
+@media(max-width:900px){.ft{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}}
+@media(max-width:560px){.ft{grid-template-columns:1fr}.rev{flex-wrap:wrap}.votes{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="index.html"><img src="favicon.png" alt="">Ловатека</a>
+<span class="age">16+</span>
+<a class="ava" href="#" aria-label="Мой профиль">А</a>
+</div></header>
+<main><div class="wrap"><div class="layout">
+<div>
+<nav class="crumbs" aria-label="Где вы находитесь"><a href="index.html">Главная</a><span aria-hidden="true">·</span><a href="lovateka-story.html">Письмо на последнюю электричку</a><span aria-hidden="true">·</span><span aria-current="page">Отзывы</span></nav>
+<h1>Отзывы</h1>
+<button class="linkish" id="open-review" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L18.5 9.5l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>Оставить отзыв</button>
+<div id="rev-list"></div>
+</div>
+<aside class="side">
+<a class="cover" href="lovateka-story.html"><img src="slide-train.jpg" alt=""><strong>Письмо на последнюю электричку</strong></a>
+<p class="rate"><span class="star-on" aria-hidden="true">★★★★★</span> 4,8</p>
+</aside>
+</div></div></main>
+
+<dialog id="review-dlg" aria-labelledby="review-title"><form id="f" novalidate>
+<div class="dlg-bar"><h3 id="review-title">Ваш отзыв</h3><button class="icon" id="close-review" type="button" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<fieldset><legend>Оценка</legend>
+<div class="pick" id="pick">
+<input type="radio" name="r" id="r1" value="1"><label for="r1" aria-label="1 звезда">★</label>
+<input type="radio" name="r" id="r2" value="2"><label for="r2" aria-label="2 звезды">★</label>
+<input type="radio" name="r" id="r3" value="3"><label for="r3" aria-label="3 звезды">★</label>
+<input type="radio" name="r" id="r4" value="4"><label for="r4" aria-label="4 звезды">★</label>
+<input type="radio" name="r" id="r5" value="5"><label for="r5" aria-label="5 звёзд">★</label>
+</div></fieldset>
+<label for="c" style="font-weight:600">Комментарий</label>
+<textarea id="c" aria-describedby="h"></textarea>
+<p class="hint" id="h">Напишите хотя бы одно предложение: что понравилось или запомнилось. Отзыв проверяет нейросеть. Ругань, эротика, политика и насилие не принимаются.</p>
+<button class="btn" type="submit">Опубликовать отзыв</button>
+</form></dialog>
+
+<footer><div class="wrap">
+<div class="ft">
+<div class="ft-brand">
+<span class="logo"><img src="favicon.png" alt="">Ловатека</span>
+<p class="muted">Романтические истории. Новая история выходит каждый день.</p>
+<div class="socials">
+<a href="#" aria-label="Telegram"><svg viewBox="-85 -4 998 998" width="20" height="20" aria-hidden="true"><g transform="translate(0 1000) scale(1 -1)"><path fill="currentColor" d="M818 807 150 552Q129 543 125.5 528.0Q122 513 143 504L315 450L729 703Q740 710 750.0 712.0Q760 714 762.0 709.5Q764 705 755 697L399 379L388 244Q395 230 407.0 227.5Q419 225 429 234L528 326L696 201Q752 168 765 235L876 752Q885 791 870.0 806.0Q855 821 818 807Z"/></g></svg></a>
+<a href="#" aria-label="ВКонтакте"><svg viewBox="34 29 981 981" width="20" height="20" aria-hidden="true"><g transform="translate(0 1000) scale(1 -1)"><path fill="currentColor" d="M493 260Q399 260 319 324Q252 377 188 482Q146 551 81 687Q64 722 105 722L226 723Q238 723 246 715Q251 710 256 701Q270 667 291 626Q321 569 345 539Q376 499 393 507Q406 514 410 556Q415 593 411.0 636.0Q407 679 399 690Q388 705 360 710Q355 711 362.0 719.5Q369 728 380 734Q399 743 459 744Q517 745 546 738Q562 734 568.5 724.5Q575 715 576 696Q577 684 575.5 650.5Q574 617 574 596V580Q573 551 575 538Q578 516 591 509Q607 501 639 542Q664 575 693 630Q718 679 727 705Q733 722 755 722H882Q906 722 915.0 719.5Q924 717 927 710Q938 683 861 579L830 538Q805 506 799 495Q788 478 788.5 467.0Q789 456 801 443Q809 433 836 409Q897 353 920 312L921 310Q935 283 919 269Q908 259 890 259H776Q761 259 752 261Q736 265 719 275Q707 283 693 298Q685 306 668 325Q646 351 635 360Q618 375 606 371Q589 366 581 339Q576 322 574 292Q573 275 565.0 267.5Q557 260 544 260Z"/></g></svg></a>
+<a href="#" aria-label="Max"><svg viewBox="-58 -39 1084 1084" width="20" height="20" aria-hidden="true"><g transform="translate(0 1000) scale(1 -1)"><path fill="currentColor" d="M487 987Q344 979 234 906Q127 836 69.5 718.0Q12 600 18 458Q20 412 30 358Q37 326 53 263Q67 211 72 185Q82 141 85 105Q86 99 86 85Q87 59 90 48Q96 30 115 23Q145 12 192 26Q230 37 263 60Q284 74 296 90L299 89Q335 64 354 54Q386 37 415 30Q512 7 615 31Q714 55 797.0 117.0Q880 179 929 267Q982 363 989 470Q996 571 961.0 667.0Q926 763 858 836Q788 912 695 951Q597 992 487 987ZM374 300Q369 296 358 286Q337 268 326 262Q309 252 299 260Q292 265 284 284Q262 336 258 416Q254 492 268 549Q279 601 308.5 644.5Q338 688 380 715Q424 744 476 748Q558 755 627.0 716.0Q696 677 730 603Q759 540 751 474Q743 413 706.0 362.5Q669 312 613.5 284.0Q558 256 497 258Q432 261 374 300Z"/></g></svg></a>
+</div></div>
+<div class="ft-col"><h2>Навигация</h2><a href="#">Читать</a><a href="#">Каталог</a><a href="#">Читать позже</a></div>
+<div class="ft-col"><h2>Информация</h2><a href="#">Политика соглашения</a><a href="#">Соглашение на обработку персональных данных</a><a href="#">Публичная оферта</a><a href="mailto:info@lovateka.ru">info@lovateka.ru</a></div>
+</div>
+<div class="ft-bottom"><span>© 2026 Ловатека</span>
+<div class="stores">
+<a class="store" href="#"><img src="icons/apple.svg" alt="" width="20" height="20"><span><small>Загрузить в</small><b>App Store</b></span></a>
+<a class="store" href="#"><img src="icons/google-play.svg" alt="" width="20" height="20"><span><small>Доступно в</small><b>Google Play</b></span></a>
+<a class="store" href="#"><img src="icons/rustore.svg" alt="" width="20" height="20"><span><small>Скачайте из</small><b>RuStore</b></span></a>
+<a class="store" href="#"><img src="icons/appgallery.svg" alt="" width="20" height="20"><span><small>Откройте в</small><b>AppGallery</b></span></a>
+</div>
+</div>
+</div></footer>
+<script src="reviews.js"></script>
+<script>
+(function(){
+ var box=document.getElementById('rev-list');
+ function paint(){box.innerHTML=LovReviews.list.map(LovReviews.row).join('')}
+ paint();
+ LovReviews.bindVotes(box,paint);
+})();
+LovReviews.bindForm();
+</script>
+<link rel="stylesheet" href="cookies.css">
+<script src="cookies.js"></script>
+</body>
+</html>

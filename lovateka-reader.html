@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-tab.png" type="image/png" sizes="512x512">
+<title>Глава 3: Письмо на последнюю электричку</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:wght@400;600&display=swap">
+<style>
+:root,body[data-theme=dark]{--bg:#18131A;--surface:#231B27;--border:#3A2E40;--text:#F4EAF0;--muted:#B7A7B2;--soft:#F7A8C4;--acc:#FF5C8A;--onacc:#18131A;--radius:8px}
+body[data-theme=light]{--bg:#FFF7FA;--surface:#FFFFFF;--border:#EAD5DE;--text:#2A1F2D;--muted:#6E5C68;--soft:#A02F5B;--acc:#C2255C;--onacc:#FFFFFF}
+body[data-theme=sepia]{--bg:#F4ECD8;--surface:#FBF5E6;--border:#DCCDAE;--text:#3B2F2A;--muted:#6B5B4F;--soft:#8F2A4F;--acc:#B02350;--onacc:#FFFFFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+::selection{background:var(--acc);color:var(--onacc)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border)}
+.bar .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 16px}
+.ib{min-width:44px;height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.ib:hover{border-color:var(--soft)}
+.ttl{flex:1;min-width:0;text-align:center}
+.ttl small{display:block;color:var(--muted);font-size:13px}
+.ttl span{display:block;font-family:Lora,Georgia,serif;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{height:3px;background:var(--border)}.prog i{display:block;width:30%;height:3px;background:var(--acc)}
+main{padding:48px 24px 80px}
+h1{font-family:Lora,Georgia,serif;font-weight:600;color:var(--soft);font-size:clamp(28px,4vw,38px);text-align:center;margin:0 0 32px}
+.text{max-width:min(var(--mw,62ch),100%);margin:0 auto 40px;font-family:var(--ff,Lora,Georgia,serif);font-size:var(--fs,20px);line-height:var(--lh,1.8);text-align:var(--ta,left)}
+.text p{margin:0 0 1em}
+.pager{max-width:min(var(--mw,62ch),100%);margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:var(--radius);border:0;background:var(--acc);color:var(--onacc);font:600 16px Inter,sans-serif;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:var(--radius);border:1px solid var(--border);color:var(--text);font:16px Inter,sans-serif;text-decoration:none;background:transparent}
+#prev[hidden],#next[hidden],#done[hidden]{display:none}
+.ghost:hover{border-color:var(--soft)}
+dialog{margin:0 0 0 auto;width:min(380px,100%);height:100%;max-height:none;border:0;border-left:1px solid var(--border);background:var(--surface);color:var(--text);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--border)}
+.dh h2{margin:0;font:600 20px Lora,Georgia,serif;color:var(--soft)}
+.db{padding:20px;height:calc(100% - 73px);overflow:auto;display:flex;flex-direction:column;gap:22px}
+.ch a{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px;margin-bottom:8px;border:1px solid var(--border);border-radius:var(--radius);color:var(--text);text-decoration:none}
+.ch a:hover{border-color:var(--soft)}
+.ch a small{color:var(--muted)}
+.ch a[aria-current="true"]{border-color:var(--acc);background:var(--acc);color:var(--onacc);font-weight:600}
+.ch a[aria-current="true"] small{color:var(--onacc)}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:600;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer}
+.seg input:checked+span{border-color:var(--acc);background:var(--acc);color:var(--onacc);font-weight:600}
+.seg input:focus-visible+span{outline:2px solid var(--soft);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px}
+.fsv{color:var(--muted);font-weight:400}
+.adfull{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:80px 24px 32px}
+.adfull-tools{position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:8px}
+.adfull-time{min-width:1.6em;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:16px;color:var(--text)}
+.adfull-x{width:44px;height:44px;padding:0;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:not-allowed}
+.adfull-x:disabled{opacity:.4}
+.adfull-x:not(:disabled){color:var(--text);cursor:pointer}
+.adfull-x:not(:disabled):hover{border-color:var(--soft);color:var(--soft)}
+.adfull-card{width:min(460px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.adfull-mark{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.adfull-card h2{margin:0;font-family:Lora,Georgia,serif;font-weight:600;font-size:clamp(28px,5vw,44px);line-height:1.15;color:var(--soft)}
+.adfull-card p{margin:0;max-width:34ch;color:var(--muted);font-size:clamp(16px,2.2vw,18px);line-height:1.5}
+</style>
+</head>
+<body data-theme="dark">
+<div class="adfull" id="adfull" role="dialog" aria-modal="true" aria-labelledby="adfull-title">
+<div class="adfull-tools"><span class="adfull-time" id="adfull-time">10</span><button type="button" class="adfull-x" id="adfull-x" disabled aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="adfull-card">
+<p class="adfull-mark">Реклама</p>
+<h2 id="adfull-title">Отключите рекламу</h2>
+<p>Всего 99 ₽ в месяц — и можно читать без объявлений.</p>
+<a class="btn" href="#">Отключить за 99 ₽</a>
+</div>
+</div>
+<script>
+(function(){
+ var left=10,box=document.getElementById('adfull'),btn=document.getElementById('adfull-x'),num=document.getElementById('adfull-time');
+ document.body.style.overflow='hidden';
+ var timer=setInterval(function(){
+  left-=1;
+  if(left>0){num.textContent=String(left);return}
+  clearInterval(timer);
+  num.hidden=true;
+  btn.disabled=false;
+ },1000);
+ btn.addEventListener('click',function(){
+  if(btn.disabled)return;
+  clearInterval(timer);
+  box.remove();
+  document.body.style.overflow='';
+ });
+})();
+</script>
+<header class="bar">
+<div class="in">
+<a class="ib" href="lovateka-story.html" aria-label="К странице истории">←</a>
+<div class="ttl"><small>Глава 3 из 10</small><span>Письмо на последнюю электричку</span></div>
+<button class="ib" id="o-ch">Главы</button>
+<button class="ib" id="o-st" aria-label="Настройки чтения">Aa</button>
+</div>
+<div class="prog"><i id="bar"></i></div>
+</header>
+
+<main>
+<h1>Глава 3</h1>
+<article class="text">
+<p>Конечная станция оказалась крошечной: два фонаря, касса с опущенными жалюзи и скамейка под навесом. Лена вышла из вагона последней и сразу увидела мужчину с зонтом, хотя дождя не было. Он стоял, чуть наклонив голову, как человек, который давно привык ждать.</p>
+<p>— Вы Лена? — спросил он. — Я Андрей.</p>
+<p>Она кивнула и протянула коробку обеими руками, будто это был не груз, а что-то хрупкое. Андрей взял её, не заглянув внутрь, и посмотрел на Лену так внимательно, что ей стало неловко.</p>
+<p>— Вы опоздали на сорок минут, — сказал он наконец. — Но я рад, что вы приехали.</p>
+<p>Лена хотела объяснить про закрытые двери и ту самую минуту, но вместо этого спросила:</p>
+<p>— Почему вы взяли зонт?</p>
+<p>— Обещали дождь, — пожал он плечами. — Я надеялся, что он будет.</p>
+</article>
+<nav class="pager" aria-label="Переход между главами">
+<a class="ghost" id="prev" href="#2">Глава 2</a>
+<a class="btn" id="next" href="#4">Глава 4</a>
+<button class="ghost" id="done" type="button" hidden>Я дочитал</button>
+</nav>
+</main>
+
+<dialog id="d-ch" aria-labelledby="t-ch">
+<div class="dh"><h2 id="t-ch">Главы</h2><button class="ib" data-close>Закрыть</button></div>
+<nav class="db ch" aria-label="Список глав">
+<div>
+<a href="#1">Глава 1<small>Прочитана</small></a>
+<a href="#2">Глава 2<small>Прочитана</small></a>
+<a href="#3" aria-current="true">Глава 3<small>Вы здесь</small></a>
+<a href="#4">Глава 4</a><a href="#5">Глава 5</a><a href="#6">Глава 6</a><a href="#7">Глава 7</a><a href="#8">Глава 8</a><a href="#9">Глава 9</a><a href="#10">Глава 10</a>
+</div>
+</nav>
+</dialog>
+
+<dialog id="d-st" aria-labelledby="t-st">
+<div class="dh"><h2 id="t-st">Настройки чтения</h2><button class="ib" data-close>Закрыть</button></div>
+<form class="db" id="f">
+<fieldset><legend>Тема</legend><div class="seg">
+<label><input type="radio" name="theme" value="dark"><span>Тёмная</span></label>
+<label><input type="radio" name="theme" value="light"><span>Светлая</span></label>
+<label><input type="radio" name="theme" value="sepia"><span>Сепия</span></label></div></fieldset>
+<div><label for="fs" style="font-weight:600">Размер шрифта <span class="fsv" id="fsv"></span></label>
+<input type="range" id="fs" name="fs" min="16" max="28" step="1"></div>
+<fieldset><legend>Шрифт</legend><div class="seg">
+<label><input type="radio" name="ff" value="serif"><span>С засечками</span></label>
+<label><input type="radio" name="ff" value="sans"><span>Без засечек</span></label></div></fieldset>
+<fieldset><legend>Межстрочный интервал</legend><div class="seg">
+<label><input type="radio" name="lh" value="1.5"><span>Плотно</span></label>
+<label><input type="radio" name="lh" value="1.8"><span>Обычно</span></label>
+<label><input type="radio" name="lh" value="2.1"><span>Свободно</span></label></div></fieldset>
+<fieldset><legend>Ширина текста</legend><div class="seg">
+<label><input type="radio" name="mw" value="46ch"><span>Узкая</span></label>
+<label><input type="radio" name="mw" value="62ch"><span>Средняя</span></label>
+<label><input type="radio" name="mw" value="80ch"><span>Широкая</span></label></div></fieldset>
+<fieldset><legend>Выравнивание</legend><div class="seg">
+<label><input type="radio" name="ta" value="left"><span>По левому краю</span></label>
+<label><input type="radio" name="ta" value="justify"><span>По ширине</span></label></div></fieldset>
+<button type="button" class="ghost" id="reset">Сбросить настройки</button>
+</form>
+</dialog>
+
+<script>
+var def={theme:'dark',fs:'20',ff:'serif',lh:'1.8',mw:'62ch',ta:'left'},st=Object.assign({},def);
+try{Object.assign(st,JSON.parse(localStorage.getItem('lovateka-reader')||'{}'))}catch(e){}
+var f=document.getElementById('f');
+function apply(){
+ document.body.dataset.theme=st.theme;
+ var r=document.documentElement.style;
+ r.setProperty('--fs',st.fs+'px');
+ r.setProperty('--ff',st.ff==='serif'?'Lora,Georgia,serif':'Inter,system-ui,sans-serif');
+ r.setProperty('--lh',st.lh);r.setProperty('--mw',st.mw);r.setProperty('--ta',st.ta);
+ document.getElementById('fsv').textContent=st.fs+' px';
+ Object.keys(def).forEach(function(k){
+  var els=f.elements[k];
+  if(k==='fs'){els.value=st.fs}
+  else{[].forEach.call(els,function(i){i.checked=i.value===st[k]})}
+ });
+}
+f.addEventListener('input',function(e){st[e.target.name]=e.target.value;apply();try{localStorage.setItem('lovateka-reader',JSON.stringify(st))}catch(x){}});
+document.getElementById('reset').onclick=function(){st=Object.assign({},def);apply();try{localStorage.removeItem('lovateka-reader')}catch(x){}};
+function wire(btn,dlg){btn.onclick=function(){document.getElementById(dlg).showModal()}}
+wire(document.getElementById('o-ch'),'d-ch');wire(document.getElementById('o-st'),'d-st');
+document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+document.querySelectorAll('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+apply();
+
+var book='Письмо на последнюю электричку';
+var chapterText={
+1:'<p>Лена нашла записку в чужой посылке уже в тамбуре: «Встретьте на конечной. Андрей». Поезд тронулся, и город за окном стал редким.</p><p>Она перечитала строчку дважды и спрятала бумажку в карман пальто. Впереди была конечная, на которой её должны были ждать.</p>',
+2:'<p>На предпоследней станции погас свет в вагоне. Лена стояла у двери и считала фонари, чтобы не думать о человеке, которого ещё не видела.</p><p>Проводница прошла мимо и сказала, что конечная через сорок минут. Лена кивнула и прижала коробку к себе обеими руками.</p>',
+4:'<p>Они дошли до остановки такси, но машин не было. Андрей держал зонт над обоими, хотя небо оставалось сухим.</p><p>— Можно я провожу вас до электрички обратно? — спросил он. Лена посмотрела на часы и сказала, что следующая через двадцать минут.</p>',
+5:'<p>На платформе они сели на ту же скамейку. Коробка стояла между ними, и разговор шёл о мелком: о расписании, о чае, о том, что декабрь в этом году тихий.</p><p>Лена заметила, что Андрей слушает до конца, не перебивая. Ей этого хватило, чтобы остаться ещё на одну минуту.</p>',
+6:'<p>Обратная электричка пришла полупустой. Андрей вошёл следом и сел напротив, спросив взглядом, можно ли.</p><p>Лена кивнула. За окном мелькнули два фонаря конечной, и город снова стал ближе.</p>',
+7:'<p>В вагоне они почти не говорили. Андрей смотрел в окно, Лена — на свои руки. Молчание не мешало: в нём было место для обоих.</p><p>Перед своей станцией она сказала адрес кафе у вокзала. Он повторил его вслух, чтобы не перепутать.</p>',
+8:'<p>Кафе закрывалось в десять. Они успели заказать чай и сесть у окна, где стекло запотело от тепла.</p><p>Лена рассказала про посылку без подробностей. Андрей не стал спрашивать, что внутри. Ему важнее было, что она приехала.</p>',
+9:'<p>На улице всё-таки пошёл мелкий дождь. Зонт пригодился, и они шли под ним медленнее, чем нужно.</p><p>— Завтра я буду на той же платформе, — сказал Андрей. — Если захотите, приезжайте без посылки.</p>',
+10:'<p>Лена приехала без коробки. Андрей ждал под навесом, и на этот раз дождя не обещали, но зонт был при нём.</p><p>Они улыбнулись друг другу раньше, чем заговорили. Электричка ушла без них, и это уже никого не торопило.</p>'
+};
+var savedHtml=document.querySelector('.text').innerHTML;
+var headSmall=document.querySelector('.ttl small');
+var headTitle=document.querySelector('.ttl span');
+var pageTitle=document.querySelector('main h1');
+var article=document.querySelector('.text');
+var prev=document.getElementById('prev');
+var next=document.getElementById('next');
+var bar=document.getElementById('bar');
+var list=[].slice.call(document.querySelectorAll('.ch a'));
+function savedChapter(){
+ try{var p=JSON.parse(localStorage.getItem('lovateka-place')||'{}');if(p.chapter>=1&&p.chapter<=10)return p.chapter}catch(e){}
+ return 0;
+}
+function remember(n){try{localStorage.setItem('lovateka-place',JSON.stringify({chapter:n}))}catch(e){}}
+var NEED=30,dwell={},openCh=0,watchAt=0,doneBtn=document.getElementById('done');
+try{dwell=JSON.parse(localStorage.getItem('lovateka-dwell')||'{}')}catch(e){}
+function saveDwell(){try{localStorage.setItem('lovateka-dwell',JSON.stringify(dwell))}catch(e){}}
+function enough(){for(var i=1;i<=10;i++)if((+dwell[i]||0)<NEED)return false;return true}
+function paintDone(){
+ var on=openCh===10&&enough();
+ doneBtn.hidden=!on;
+ if(!on)return;
+ var marked=false;
+ try{marked=localStorage.getItem('lovateka-finished')==='1'}catch(e){}
+ doneBtn.setAttribute('aria-pressed',marked?'true':'false');
+ doneBtn.textContent=marked?'Дочитано':'Я дочитал';
+}
+function flush(){
+ if(!openCh){watchAt=Date.now();return}
+ if(!document.hidden)dwell[openCh]=(+dwell[openCh]||0)+(Date.now()-watchAt)/1000;
+ watchAt=Date.now();
+ saveDwell();
+ paintDone();
+}
+doneBtn.onclick=function(){
+ var on=doneBtn.getAttribute('aria-pressed')==='true';
+ try{localStorage.setItem('lovateka-finished',on?'0':'1')}catch(e){}
+ paintDone();
+};
+setInterval(flush,1000);
+document.addEventListener('visibilitychange',function(){if(document.hidden)flush();else watchAt=Date.now()});
+function showChapter(n){
+ n=n|0;if(n<1||n>10)n=3;
+ article.innerHTML=chapterText[n]||savedHtml;
+ headSmall.textContent='Глава '+n+' из 10';
+ headTitle.textContent=book;
+ pageTitle.textContent='Глава '+n;
+ document.title='Глава '+n+': '+book;
+ bar.style.width=(n*10)+'%';
+ prev.hidden=n===1;prev.href='#'+(n-1);prev.textContent='Глава '+(n-1);
+ next.hidden=n===10;next.href='#'+(n+1);next.textContent='Глава '+(n+1);
+ list.forEach(function(a,i){
+  var num=i+1,mark=a.querySelector('small');
+  if(num===n){a.setAttribute('aria-current','true');if(!mark){mark=document.createElement('small');a.appendChild(mark)}mark.textContent='Вы здесь'}
+  else if(num<n){a.removeAttribute('aria-current');if(!mark){mark=document.createElement('small');a.appendChild(mark)}mark.textContent='Прочитана'}
+  else{a.removeAttribute('aria-current');if(mark)mark.remove()}
+ });
+ if(location.hash!=='#'+n)history.replaceState(null,'','#'+n);
+ remember(n);
+ flush();
+ openCh=n;
+ watchAt=Date.now();
+ paintDone();
+}
+var fromHash=/^#(\d+)$/.exec(location.hash);
+showChapter(fromHash?+fromHash[1]:(savedChapter()||3));
+window.addEventListener('hashchange',function(){var m=/^#(\d+)$/.exec(location.hash);if(m)showChapter(+m[1])});
+</script>
+<link rel="stylesheet" href="cookies.css">
+<script src="cookies.js"></script>
+</body>
+</html>

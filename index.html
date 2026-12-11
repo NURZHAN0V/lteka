@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-tab.png" type="image/png" sizes="512x512">
+<title>Ловатека: дизайн</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;600&family=Lora:wght@600&display=swap">
+<style>
+:root{
+  --bg:#18131A; /* фон: тёмный с оттенком сливы */
+  --surface:#231B27; /* карточки и блоки */
+  --border:#3A2E40; /* тонкие линии и разделители */
+  --accent:#FF5C8A; /* кнопки и ссылки */
+  --soft:#F7A8C4; /* заголовки, иконки, обводки */
+  --text:#F4EAF0; /* основной текст */
+  --muted:#B7A7B2; /* даты, подписи, теги */
+  --on-accent:#18131A; /* подпись на розовой кнопке */
+  --radius:8px; /* как у бейджа 16+ */
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+::selection{background:var(--accent);color:var(--on-accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600}
+h1,h2,h3{color:var(--soft)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+header .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:24px;padding-bottom:24px}
+.logo{display:flex;align-items:center;gap:0;font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(36px,4vw,48px);line-height:1;color:var(--text);flex:1}
+header .logo{font-size:clamp(30px,3.2vw,40px)}
+.logo img{height:48px;width:auto;display:block;margin-right:-22px}
+.age{border:1px solid var(--border);border-radius:var(--radius);padding:6px 10px;color:var(--muted);font-size:14px}
+.btn{display:inline-block;text-decoration:none;background:var(--accent);color:var(--on-accent);font-weight:600;padding:14px 26px;border-radius:var(--radius);border:0;font-size:16px;cursor:pointer}
+header .btn{padding:8px 18px;font-size:15px}
+.btn:hover{background:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px;align-self:stretch;width:100%}
+.later{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:13px 22px;font:600 16px Inter,sans-serif;cursor:pointer}
+.later:hover{border-color:var(--soft);color:var(--soft)}
+.later[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.later[aria-pressed="true"] path{fill:currentColor}
+.later svg{display:block;flex:none}
+.later.icon-only{width:48px;height:48px;padding:0;gap:0}
+.later.icon-only .later-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.tip{position:relative;display:inline-flex}
+.tip-box{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:6px 10px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);color:var(--text);font-size:13px;font-weight:400;white-space:nowrap;opacity:0;pointer-events:none;z-index:3}
+.tip:has(.later.icon-only):hover .tip-box,.tip:has(.later.icon-only):focus-within .tip-box{opacity:1}
+h2{font-size:22px;margin:0 0 20px}
+section{padding-bottom:56px}
+.muted{color:var(--muted);line-height:1.6;margin:0}
+.cover{background:#2E2132;color:var(--soft);border-radius:var(--radius);display:flex;align-items:center;justify-content:center}
+.c2{background:#3A2438}.c3{background:#33273F}.c4{background:#2A2033}
+
+/* баннер: слайды сменяются по вертикали */
+.banner{position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface)}
+.viewport{width:100%;overflow:hidden;transition:height .5s ease}
+.slides{display:flex;flex-direction:column;transition:transform .5s ease}
+.slide{position:relative;flex:none;width:100%;height:380px;display:flex;align-items:center;padding:40px 92px 40px 36px;overflow:hidden;background-size:cover;background-position:center}
+.slide::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(24,19,26,.82) 0%,rgba(24,19,26,.5) 8%,rgba(24,19,26,0) 24%),linear-gradient(90deg,rgba(24,19,26,.72) 0%,rgba(24,19,26,.28) 34%,rgba(24,19,26,0) 58%);pointer-events:none}
+.s1{background-image:url("slide-train.jpg")}
+.s2{background-image:url("slide-tea.jpg")}
+.s3{background-image:url("slide-window.jpg")}
+.slide .txt{position:relative;z-index:1;flex:1;min-width:260px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.slide h2{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:0}
+.slide p{max-width:560px}
+.tag{border:1px solid var(--border);border-radius:var(--radius);padding:6px 12px;font-size:14px;color:var(--soft)}
+.ctrl{position:absolute;z-index:2;top:0;right:0;bottom:0;width:72px;display:flex;align-items:center;justify-content:center}
+.dots{display:flex;flex-direction:column;align-items:center;gap:14px}
+.dots button{width:44px;height:16px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:height .45s cubic-bezier(.4,0,.2,1)}
+.dots button i{display:block;width:5px;height:100%;border-radius:99px;background:var(--border);overflow:hidden;position:relative}
+.dots button[aria-current="true"]{height:64px}
+.dots button[aria-current="true"] i::after{content:"";position:absolute;left:0;right:0;top:0;height:100%;background:var(--accent);transform:scaleY(0);transform-origin:top center}
+.dots.play button[aria-current="true"] i::after{animation:pg 7s linear forwards}
+@keyframes pg{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* ряды */
+.shelf{padding-bottom:40px}
+.shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px}
+.shelf-head h2{margin:0}
+.shelf-head a{text-decoration:none;font-weight:600;padding:8px 0}
+.row-wrap{position:relative}
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px 2px 8px}
+.row::-webkit-scrollbar{display:none}
+.nav{position:absolute;top:36%;width:44px;height:44px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);color:var(--soft);font-size:22px;cursor:pointer;z-index:2;opacity:0}
+.nav.prev{left:-12px}.nav.next{right:-12px}
+.row-wrap:hover .nav,.nav:focus-visible{opacity:1}
+@media(hover:none){.nav{display:none}}
+.poster{flex:0 0 168px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--text)}
+.poster .cover{aspect-ratio:2/3;border:1px solid var(--border)}
+.poster:hover .cover{border-color:var(--soft)}
+.poster strong{font-family:Lora,Georgia,serif;font-size:16px;line-height:1.3}
+.poster span{color:var(--muted);font-size:13px}
+
+/* «Вы начали читать» */
+.rd{flex:0 0 320px;scroll-snap-align:start;display:flex;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-decoration:none;color:var(--text)}
+.rd:hover{border-color:var(--soft)}
+.rd .cover{flex:none;width:72px;height:108px;border-radius:var(--radius)}
+.rd .info{display:flex;flex-direction:column;gap:8px;justify-content:center;min-width:0}
+.rd strong{font-family:Lora,Georgia,serif;font-size:17px;line-height:1.3}
+.rd small{color:var(--muted)}
+.prog{height:4px;background:var(--border);border-radius:2px}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:2px}
+.rd em{font-style:normal;color:var(--accent);font-weight:600}
+
+footer{border-top:1px solid var(--border);color:var(--muted);font-size:clamp(15px,1.25vw,18px);padding:48px 0 20px}
+footer h2{font-family:Inter,system-ui,sans-serif;font-size:.86em;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 16px}
+.ft{display:grid;grid-template-columns:minmax(220px,1.4fr) repeat(2,minmax(160px,1fr));gap:32px 28px;align-items:start}
+.ft-brand p{max-width:260px;margin:12px 0 0;line-height:1.55}
+.socials{display:flex;gap:10px;margin-top:18px}
+.socials a{width:40px;height:40px;border:1px solid var(--border);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:var(--soft);text-decoration:none}
+.socials a:hover{border-color:var(--soft);color:var(--accent)}
+.socials svg{display:block;width:20px;height:20px}
+.ft-col{display:flex;flex-direction:column;gap:10px}
+.ft-col a{color:var(--muted);text-decoration:none;line-height:1.4}
+.ft-col a:hover{color:var(--text)}
+.stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:0;justify-content:flex-end}
+.store{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 12px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none}
+.store:hover{border-color:var(--soft)}
+.store img{width:20px;height:20px;flex:none;display:block}
+.store small{display:block;color:var(--muted);font-size:.72em;line-height:1.1}
+.store b{display:block;color:var(--text);font-size:1em;font-weight:600;line-height:1.2}
+.shelf-head h2 a{color:var(--soft);text-decoration:none}
+.ft-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;border-top:1px solid var(--border);margin-top:36px;padding-top:16px;font-size:.93em}
+@media(max-width:900px){.ft{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ft{grid-template-columns:1fr}}
+@media(max-width:640px){.slide{height:380px;padding:24px 72px 24px 20px}.slide .txt{min-width:0}.ctrl{width:52px}}
+@media(prefers-reduced-motion:reduce){.slides,.viewport,.dots button{transition:none}.dots.play button[aria-current="true"] i::after{animation:none;transform:scaleY(1)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="logo"><img src="favicon.png" alt="">Ловатека</span>
+<span class="age">16+</span>
+<a class="btn" href="#">Войти</a>
+</div></header>
+
+<main>
+<h1 class="sr">Ловатека: романтические истории 16+</h1>
+
+<!-- 1. Баннер: три самых популярных рассказа месяца -->
+<section><div class="wrap">
+<div class="banner" role="region" aria-roledescription="карусель" aria-label="Популярное в декабре">
+<div class="viewport"><div class="slides">
+<div class="slide s1">
+<div class="txt"><span class="tag">1 место в декабре</span><h2>Письмо на последнюю электричку</h2><p class="muted">Она везёт чужую посылку через весь город, он ждёт её на пустой платформе.</p><div class="acts"><a class="btn" href="lovateka-story.html">Читать</a><span class="tip"><button class="later" type="button" aria-pressed="false" aria-label="Отложить на потом"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M6.5 4.5h11a1 1 0 0 1 1 1v15l-6.5-3.6L5.5 20.5v-15a1 1 0 0 1 1-1z"/></svg><span class="later-label">Отложить на потом</span></button><span class="tip-box" role="tooltip">Отложить на потом</span></span></div></div>
+</div>
+<div class="slide s2">
+<div class="txt"><span class="tag">2 место в декабре</span><h2>Чай на двоих</h2><p class="muted">Кофейня закрывается в десять, а разговор только начался.</p><div class="acts"><a class="btn" href="lovateka-story.html">Читать</a><span class="tip"><button class="later" type="button" aria-pressed="false" aria-label="Отложить на потом"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M6.5 4.5h11a1 1 0 0 1 1 1v15l-6.5-3.6L5.5 20.5v-15a1 1 0 0 1 1-1z"/></svg><span class="later-label">Отложить на потом</span></button><span class="tip-box" role="tooltip">Отложить на потом</span></span></div></div>
+</div>
+<div class="slide s3">
+<div class="txt"><span class="tag">3 место в декабре</span><h2>Свет в окне напротив</h2><p class="muted">Соседи по двору знакомятся спустя три года.</p><div class="acts"><a class="btn" href="lovateka-story.html">Читать</a><span class="tip"><button class="later" type="button" aria-pressed="false" aria-label="Отложить на потом"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M6.5 4.5h11a1 1 0 0 1 1 1v15l-6.5-3.6L5.5 20.5v-15a1 1 0 0 1 1-1z"/></svg><span class="later-label">Отложить на потом</span></button><span class="tip-box" role="tooltip">Отложить на потом</span></span></div></div>
+</div>
+</div></div>
+<div class="ctrl">
+<div class="dots"><button aria-label="Рассказ 1"><i></i></button><button aria-label="Рассказ 2"><i></i></button><button aria-label="Рассказ 3"><i></i></button></div>
+</div>
+</div></section>
+
+<!-- 2. «Вы начали читать»: блок скрыт, если недочитанных историй нет -->
+<section class="shelf" id="reading" hidden><div class="wrap">
+<div class="shelf-head"><h2>Вы начали читать</h2></div>
+<div class="row" id="reading-row"></div>
+</div></section>
+
+<!-- 3. Категории (ряды наполняются из данных ниже) -->
+<div id="shelves"></div>
+</main>
+
+<footer><div class="wrap">
+<div class="ft">
+<div class="ft-brand">
+<span class="logo"><img src="favicon.png" alt="">Ловатека</span>
+<p class="muted">Романтические истории. Новая история выходит каждый день.</p>
+<div class="socials">
+<a href="#" aria-label="Telegram"><svg viewBox="-85 -4 998 998" width="20" height="20" aria-hidden="true"><g transform="translate(0 1000) scale(1 -1)"><path fill="currentColor" d="M818 807 150 552Q129 543 125.5 528.0Q122 513 143 504L315 450L729 703Q740 710 750.0 712.0Q760 714 762.0 709.5Q764 705 755 697L399 379L388 244Q395 230 407.0 227.5Q419 225 429 234L528 326L696 201Q752 168 765 235L876 752Q885 791 870.0 806.0Q855 821 818 807Z"/></g></svg></a>
+<a href="#" aria-label="ВКонтакте"><svg viewBox="34 29 981 981" width="20" height="20" aria-hidden="true"><g transform="translate(0 1000) scale(1 -1)"><path fill="currentColor" d="M493 260Q399 260 319 324Q252 377 188 482Q146 551 81 687Q64 722 105 722L226 723Q238 723 246 715Q251 710 256 701Q270 667 291 626Q321 569 345 539Q376 499 393 507Q406 514 410 556Q415 593 411.0 636.0Q407 679 399 690Q388 705 360 710Q355 711 362.0 719.5Q369 728 380 734Q399 743 459 744Q517 745 546 738Q562 734 568.5 724.5Q575 715 576 696Q577 684 575.5 650.5Q574 617 574 596V580Q573 551 575 538Q578 516 591 509Q607 501 639 542Q664 575 693 630Q718 679 727 705Q733 722 755 722H882Q906 722 915.0 719.5Q924 717 927 710Q938 683 861 579L830 538Q805 506 799 495Q788 478 788.5 467.0Q789 456 801 443Q809 433 836 409Q897 353 920 312L921 310Q935 283 919 269Q908 259 890 259H776Q761 259 752 261Q736 265 719 275Q707 283 693 298Q685 306 668 325Q646 351 635 360Q618 375 606 371Q589 366 581 339Q576 322 574 292Q573 275 565.0 267.5Q557 260 544 260Z"/></g></svg></a>
+<a href="#" aria-label="Max"><svg viewBox="-58 -39 1084 1084" width="20" height="20" aria-hidden="true"><g transform="translate(0 1000) scale(1 -1)"><path fill="currentColor" d="M487 987Q344 979 234 906Q127 836 69.5 718.0Q12 600 18 458Q20 412 30 358Q37 326 53 263Q67 211 72 185Q82 141 85 105Q86 99 86 85Q87 59 90 48Q96 30 115 23Q145 12 192 26Q230 37 263 60Q284 74 296 90L299 89Q335 64 354 54Q386 37 415 30Q512 7 615 31Q714 55 797.0 117.0Q880 179 929 267Q982 363 989 470Q996 571 961.0 667.0Q926 763 858 836Q788 912 695 951Q597 992 487 987ZM374 300Q369 296 358 286Q337 268 326 262Q309 252 299 260Q292 265 284 284Q262 336 258 416Q254 492 268 549Q279 601 308.5 644.5Q338 688 380 715Q424 744 476 748Q558 755 627.0 716.0Q696 677 730 603Q759 540 751 474Q743 413 706.0 362.5Q669 312 613.5 284.0Q558 256 497 258Q432 261 374 300Z"/></g></svg></a>
+</div>
+</div>
+<div class="ft-col">
+<h2>Навигация</h2>
+<a href="#">Читать</a>
+<a href="#">Каталог</a>
+<a href="#">Читать позже</a>
+</div>
+<div class="ft-col">
+<h2>Информация</h2>
+<a href="#">Политика соглашения</a>
+<a href="#">Соглашение на обработку персональных данных</a>
+<a href="#">Публичная оферта</a>
+<a href="mailto:info@lovateka.ru">info@lovateka.ru</a>
+</div>
+</div>
+
+<div class="ft-bottom"><span>© 2026 Ловатека</span>
+<div class="stores">
+<a class="store" href="#"><img src="icons/apple.svg" alt="" width="20" height="20"><span><small>Загрузить в</small><b>App Store</b></span></a>
+<a class="store" href="#"><img src="icons/google-play.svg" alt="" width="20" height="20"><span><small>Доступно в</small><b>Google Play</b></span></a>
+<a class="store" href="#"><img src="icons/rustore.svg" alt="" width="20" height="20"><span><small>Скачайте из</small><b>RuStore</b></span></a>
+<a class="store" href="#"><img src="icons/appgallery.svg" alt="" width="20" height="20"><span><small>Откройте в</small><b>AppGallery</b></span></a>
+</div>
+</div>
+</div></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></symbol></svg>
+
+<script>
+/* ===== Данные (в продукте приходят с сервера) ===== */
+// Недочитанные истории пользователя. Пустой список = блок не показывается.
+// Для проверки: откройте страницу с #no-reading в адресе.
+var reading=[{t:'Столик у окна',ch:6},{t:'Тихий свет',ch:2},{t:'Старый адрес',ch:8}];
+if(location.hash==='#no-reading')reading=[];
+
+var shelves=[
+ {name:'Новинки',items:['Почти признание','Ночной автобус','Адрес без номера','Зонт на двоих','Сказать вовремя','Навстречу']},
+ {name:'Первое свидание',items:['Билет в кино','Опоздание на пять минут','Столик у окна','Неловкий ужин','Кофе навынос','Общий зонт']},
+ {name:'Встреча спустя годы',items:['Вокзал в декабре','Однокурсники','Старый адрес','Письмо из прошлого','Случайный рейс','Те же скамейки']},
+ {name:'Уютные вечера',items:['Плед и роман','Тихий свет','Вечер на двоих','Чайник на плите','Книжный по соседству','Снег за окном']},
+ {name:'Романтика в большом городе',items:['Метро в час пик','Крыша на двоих','Курьер с цветами','Лифт между этажами','Офис на двенадцатом','Последний трамвай']}
+];
+
+/* ===== Отрисовка ===== */
+var ic='<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg>';
+function cov(i){return '<div class="cover c'+(i%4+1)+'">'+ic+'</div>'}
+
+var rs=document.getElementById('reading');
+if(reading.length){
+ rs.hidden=false;
+ document.getElementById('reading-row').innerHTML=reading.map(function(r,i){
+  return '<a class="rd" href="lovateka-story.html">'+cov(i)+'<span class="info"><strong>'+r.t+'</strong><small>Глава '+r.ch+' из 10</small><span class="prog"><i style="width:'+r.ch*10+'%"></i></span><em>Читать</em></span></a>';
+ }).join('');
+}
+
+document.getElementById('shelves').innerHTML=shelves.map(function(s){
+ var sid={'Новинки':'new','Первое свидание':'first','Встреча спустя годы':'years','Уютные вечера':'cozy','Романтика в большом городе':'city'}[s.name];
+ return '<section class="shelf"><div class="wrap"><div class="shelf-head"><h2><a href="lovateka-list.html?c='+sid+'">'+s.name+'</a></h2><a href="lovateka-list.html?c='+sid+'">Все</a></div>'+
+ '<div class="row-wrap"><button class="nav prev" aria-label="Назад">‹</button><div class="row">'+
+ s.items.map(function(t,i){return '<a class="poster" href="lovateka-story.html">'+cov(i)+'<strong>'+t+'</strong></a>'}).join('')+
+ '</div><button class="nav next" aria-label="Вперёд">›</button></div></div></section>';
+}).join('');
+
+document.querySelectorAll('.row-wrap').forEach(function(w){
+ var row=w.querySelector('.row');
+ w.querySelector('.prev').onclick=function(){row.scrollBy({left:-row.clientWidth*.8,behavior:'smooth'})};
+ w.querySelector('.next').onclick=function(){row.scrollBy({left:row.clientWidth*.8,behavior:'smooth'})};
+});
+
+/* ===== Баннер ===== */
+var viewport=document.querySelector('.viewport'),track=document.querySelector('.slides'),slides=[].slice.call(track.children),
+    dotsBox=document.querySelector('.dots'),
+    dots=[].slice.call(dotsBox.querySelectorAll('button')),cur=0,timer;
+function replay(){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){dotsBox.classList.add('play');return}
+ dotsBox.classList.remove('play');void dotsBox.offsetWidth;dotsBox.classList.add('play');
+}
+function go(n){
+ var next=(n+slides.length)%slides.length,changed=next!==cur||!dotsBox.classList.contains('play');
+ cur=next;
+ var y=0;
+ for(var i=0;i<cur;i++)y+=slides[i].offsetHeight;
+ track.style.transform='translateY(-'+y+'px)';
+ viewport.style.height=slides[cur].offsetHeight+'px';
+ slides.forEach(function(s,k){s.inert=k!==cur;s.setAttribute('aria-hidden',k!==cur)});
+ dots.forEach(function(d,k){if(k===cur)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});
+ if(changed)replay();
+}
+function stop(){clearInterval(timer);timer=0}
+dots.forEach(function(d,k){d.onclick=function(){stop();go(k)}});
+var bn=document.querySelector('.banner');
+['mouseenter','focusin','touchstart'].forEach(function(e){bn.addEventListener(e,stop)});
+go(0);
+function fitLaters(){
+ document.querySelectorAll('.later').forEach(function(b){
+  var row=b.closest('.acts');if(!row)return;
+  b.classList.remove('icon-only');
+  var gap=parseFloat(getComputedStyle(row).columnGap)||0,need=0,kids=row.children,i;
+  for(i=0;i<kids.length;i++)need+=kids[i].offsetWidth;
+  if(kids.length>1)need+=gap*(kids.length-1);
+  b.classList.toggle('icon-only',need>row.clientWidth+1);
+ });
+}
+document.querySelectorAll('.later').forEach(function(b){
+ b.onclick=function(){
+  var on=b.getAttribute('aria-pressed')==='true',t=on?'Отложить на потом':'Отложено';
+  b.setAttribute('aria-pressed',on?'false':'true');
+  b.setAttribute('aria-label',t);
+  b.querySelector('.later-label').textContent=t;
+  b.parentNode.querySelector('.tip-box').textContent=t;
+  fitLaters();
+ };
+});
+fitLaters();
+window.addEventListener('resize',function(){go(cur);fitLaters()});
+if(document.fonts)document.fonts.ready.then(fitLaters);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(function(){go(cur+1)},7000);
+</script>
+<link rel="stylesheet" href="cookies.css">
+<script src="cookies.js"></script>
+</body>
+</html>
